@@ -1,0 +1,76 @@
+{
+  "orchestrator": {
+    "active": "claude-sonnet-4-6",
+    "adapters": {
+      "claude-sonnet-4-6": {
+        "type": "claude-api",
+        "name": "Claude Sonnet 4.6",
+        "model": "claude-sonnet-4-6",
+        "apiKey": "${ANTHROPIC_API_KEY}",
+        "maxTokens": 16000
+      },
+      "claude-opus": {
+        "type": "claude-api",
+        "name": "Claude Opus（云端）",
+        "model": "claude-opus-4-5",
+        "apiKey": "${ANTHROPIC_API_KEY}",
+        "maxTokens": 8192
+      },
+      "claude-sonnet": {
+        "type": "claude-api",
+        "name": "Claude Sonnet 4.5",
+        "model": "claude-sonnet-4-5",
+        "apiKey": "${ANTHROPIC_API_KEY}"
+      },
+      "claude-code": {
+        "type": "cli-process",
+        "name": "Claude Code（本地 CLI）",
+        "command": "claude",
+        "args": ["--dangerously-skip-permissions"],
+        "cwd": "${PROJECT_PATH}"
+      },
+      "local-qwen": {
+        "type": "local-llm",
+        "name": "Qwen2.5-Coder 32B（本地）",
+        "baseUrl": "http://localhost:11434/v1",
+        "model": "qwen2.5-coder:32b"
+      },
+      "my-remote-agent": {
+        "type": "remote-agent",
+        "name": "自定义远程 Agent",
+        "endpoint": "https://my-agent.example.com",
+        "auth": "${REMOTE_AGENT_TOKEN}",
+        "protocol": "http-sse"
+      }
+    }
+  },
+  "workers": {
+    "defaultAdapter": "claude-sonnet",
+    "maxConcurrent": 5
+  },
+  "mcp": {
+    "enabled": true
+  },
+  "playwright": {
+    "debugPort": 9222
+  },
+  "terminal": {
+    "autoPrompt": true,
+    "promptDelayMs": 3000,
+    "launchConfigs": [
+      {
+        "name": "Claude Code",
+        "command": "claude",
+        "args": ["--dangerously-skip-permissions"],
+        "cwd": "${PROJECT_PATH}"
+      },
+      {
+        "name": "Aider",
+        "command": "aider",
+        "args": ["--model", "claude-sonnet-4"],
+        "cwd": "${PROJECT_PATH}"
+      }
+    ],
+    "defaultLaunchConfigIndex": 0
+  }
+}
